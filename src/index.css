@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --luga-blue: #0f5bd8;
+  --luga-blue-dark: #093a8e;
+  --luga-green: #00b853;
+  --luga-green-dark: #007d37;
+  --luga-amber: #ffb800;
+  --luga-amber-dark: #c98a00;
+  --luga-ink: #0e1b3d;
+  --luga-sky: #f5f9ff;
+}
+
+@layer base {
+  html {
+    font-family: "Nunito", ui-rounded, system-ui, -apple-system, sans-serif;
+    color: var(--luga-ink);
+    background-color: var(--luga-sky);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Rubik", "Nunito", ui-rounded, system-ui, sans-serif;
+  }
+}
+
+.bg-play-dots {
+  background-color: #f5f9ff;
+  background-image: radial-gradient(rgba(15, 91, 216, 0.08) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+.bg-mint-dots {
+  background-color: #eefbf3;
+  background-image: radial-gradient(rgba(0, 184, 83, 0.1) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+
+/* Tactile chunky toy-style push buttons */
+.toy-btn {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease;
+}
+
+.toy-btn:hover {
+  transform: translateY(-2px);
+}
+
+.toy-btn:active {
+  transform: translateY(3px);
+}
+
+.toy-blue {
+  background: linear-gradient(180deg, #1b6ff5 0%, #0f5bd8 100%);
+  box-shadow: 0 5px 0 #093a8e, 0 12px 24px -8px rgba(15, 91, 216, 0.45);
+}
+
+.toy-blue:hover {
+  background: linear-gradient(180deg, #2a7aff 0%, #1463e6 100%);
+  box-shadow: 0 7px 0 #093a8e, 0 16px 28px -8px rgba(15, 91, 216, 0.5);
+}
+
+.toy-blue:active {
+  box-shadow: 0 1px 0 #093a8e;
+}
+
+.toy-green {
+  background: linear-gradient(180deg, #06cf61 0%, #00b04f 100%);
+  box-shadow: 0 5px 0 #007735, 0 12px 24px -8px rgba(0, 184, 83, 0.45);
+}
+
+.toy-green:hover {
+  background: linear-gradient(180deg, #15db6e 0%, #00be56 100%);
+  box-shadow: 0 7px 0 #007735, 0 16px 28px -8px rgba(0, 184, 83, 0.5);
+}
+
+.toy-green:active {
+  box-shadow: 0 1px 0 #007735;
+}
+
+.toy-amber {
+  background: linear-gradient(180deg, #ffc82c 0%, #f5ab00 100%);
+  box-shadow: 0 5px 0 #b87c00, 0 12px 22px -8px rgba(245, 171, 0, 0.45);
+}
+
+.toy-amber:hover {
+  background: linear-gradient(180deg, #ffd24d 0%, #ffb60a 100%);
+  box-shadow: 0 7px 0 #b87c00, 0 16px 26px -8px rgba(245, 171, 0, 0.5);
+}
+
+.toy-amber:active {
+  box-shadow: 0 1px 0 #b87c00;
+}
+
+.toy-white {
+  background: #ffffff;
+  box-shadow: 0 4px 0 #cfe0fb, 0 10px 20px -10px rgba(14, 27, 61, 0.16);
+}
+
+.toy-white:hover {
+  box-shadow: 0 6px 0 #bfd5f9, 0 14px 24px -10px rgba(14, 27, 61, 0.2);
+}
+
+.toy-white:active {
+  box-shadow: 0 1px 0 #cfe0fb;
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.8deg);
+  }
+}
+
+@keyframes mascot-boop {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  25% {
+    transform: scale(1.07, 0.92) translateY(6px);
+  }
+  55% {
+    transform: scale(0.95, 1.07) translateY(-16px) rotate(-2deg);
+  }
+  80% {
+    transform: scale(1.02, 0.98) translateY(2px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0);
+  }
+}
+
+@keyframes bubble-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes spark-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(140deg);
+  }
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes reel-flip {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-slide {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-mascot-float {
+  animation: mascot-float 4.2s ease-in-out infinite;
+}
+
+.animate-mascot-boop {
+  animation: mascot-boop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-bubble-pop {
+  animation: bubble-pop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-spark {
+  animation: spark-burst 0.65s ease-out forwards;
+}
+
+.animate-signal-pulse {
+  animation: signal-pulse 3.6s ease-in-out infinite;
+}
+
+.animate-reel {
+  animation: reel-flip 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-toast {
+  animation: toast-slide 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mascot-float,
+  .animate-signal-pulse {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---- Self-hosted fonts (Nunito + Rubik, latin & cyrillic) ---- */

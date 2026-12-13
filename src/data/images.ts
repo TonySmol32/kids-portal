@@ -14,7 +14,7 @@ import gameMain from "@/assets/game-main-cover.jpg";
 import gameCable from "@/assets/game-cable-puzzle.jpg";
 import gameCyber from "@/assets/game-cyber-quiz.jpg";
 import gameFiber from "@/assets/game-fiber-race.jpg";
-import gameAvatar from "@/assets/game-avatar-maker.svg";
+import gameDressup from "@/assets/game-dressup.jpg";
 import gameVirus from "@/assets/game-virus-puzzle.jpg";
 import gameShield from "@/assets/game-shield.jpg";
 import clipHitry from "@/assets/clip-hitry-poster.jpg";
@@ -31,7 +31,7 @@ export const IMG = {
   gameCable,
   gameCyber,
   gameFiber,
-  gameAvatar,
+  gameDressup,
   gameVirus,
   gameShield,
   clipHitry,

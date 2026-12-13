@@ -2,6 +2,7 @@ import CRIMP_HTML from "@/assets/game-crimp.html?raw";
 import VIRUS_PUZZLE_HTML from "@/assets/game-virus-puzzle.html?raw";
 import SHIELD_HTML from "@/assets/game-shield.html?raw";
 import TURBO_PING_HTML from "@/assets/game-turbo-ping.html?raw";
+import DRESSUP_HTML from "@/assets/game-dressup.html?raw";
 import { IMG } from "./images";
 import type { GameCategory } from "./portalData";
 
@@ -134,6 +135,32 @@ export const PLAYABLE_GAMES: EmbeddedGame[] = [
     hint: "Объезжай сонные «лаги» и ошибки 404, собирай коробки «?» и жми на ускорители. В поворотах держи Shift — мини-турбо!",
     activityId: "game-turbo-ping",
     html: TURBO_PING_HTML,
+  },
+  {
+    id: "dressup-atelier",
+    title: "Примерочная Енота: одень Лугакома",
+    subtitle: "Творчество • 5+ • 44 вещи • 6 фонов",
+    tagline: "Гардероб, зеркало и фото на память",
+    description:
+      "Открой гардероб енота Лугакома! Примеряй худи, куртки и смокинги, джинсы и шорты, кеды и ролики, кепки, короны, наушники, очки-сердечки и плащ героя. Выбери фон — комнату, пляж, горы, город, космос или зиму — собери случайный образ, поверни маскота и сохрани готовое фото в альбом.",
+    category: "Творчество",
+    age: "5+",
+    difficulty: 1,
+    facts: "44 вещи • 6 фонов • фото",
+    poster: IMG.gameDressup,
+    accent: "coral",
+    controls: [
+      { keys: "Клик / тап", action: "Надеть вещь или выбрать фон" },
+      { keys: "Вкладки", action: "Верх, низ, обувь, аксессуары, очки, фоны" },
+      { keys: "◀ ▶", action: "Повернуть маскота влево и вправо" },
+      { keys: "СЛУЧАЙНЫЙ ОБРАЗ", action: "Собрать случайный наряд" },
+      { keys: "СОХРАНИТЬ ОБРАЗ", action: "Фото 1080×1350 уходит в альбом" },
+      { keys: "СБРОСИТЬ", action: "Вернуть стартовый образ" },
+      { keys: "Звук и альбом", action: "Кнопки слева на сцене" },
+    ],
+    hint: "Вещи можно примерять в любом порядке — образ меняется сколько угодно раз. Собери случайный образ, а потом жми «СОХРАНИТЬ ОБРАЗ»: картинка останется в альбоме на память!",
+    activityId: "game-dressup",
+    html: DRESSUP_HTML,
   },
 ];
 

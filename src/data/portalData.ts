@@ -232,23 +232,6 @@ export interface UpcomingGame {
 
 export const UPCOMING_GAMES: UpcomingGame[] = [
   {
-    id: "cyber-friend",
-    title: "Мастерская образа Лугакома",
-    category: "Творчество",
-    tagline: "Наряди енота и сделай крутую открытку",
-    description:
-      "Примеряй на Лугакома плащ супергероя, очки пилота, яркие наушники, праздничные шапки и разноцветные кабели! Выбирай фон и сохраняй готовую картинку себе на память.",
-    mechanic: "Десятки костюмов, наклеек и фонов — можно уже сейчас порисовать в нашем Клубе!",
-    age: "5+",
-    difficulty: 1,
-    progress: 34,
-    statusLabel: "Собираем костюмы",
-    poster: IMG.gameAvatar,
-    accent: "coral",
-    baseVotes: 95,
-    playableClubTab: "draw",
-  },
-  {
     id: "quiz-radar",
     title: "Квиз-радар: знаток сети",
     category: "Викторина",

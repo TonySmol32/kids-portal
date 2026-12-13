@@ -3,7 +3,33 @@
 import { useState, type CSSProperties } from "react";
 import { Clapperboard, Gamepad2, Sparkles, Star } from "lucide-react";
 import { MASCOT_HERO, MASCOT_HERO_PHRASES } from "../data/portalData";
+import { PLAYABLE_GAMES } from "../data/playableGames";
 import { playBoop, playPop } from "../utils/sounds";
+
+/** Сколько игр запускается прямо в браузере: главная + новые. */
+const PLAYABLE_TOTAL = PLAYABLE_GAMES.length + 1;
+const COUNT_WORDS = [
+  "",
+  "одну",
+  "две",
+  "три",
+  "четыре",
+  "пять",
+  "шесть",
+  "семь",
+  "восемь",
+  "девять",
+  "десять",
+  "одиннадцать",
+  "двенадцать",
+];
+const GAME_WORD = COUNT_WORDS[PLAYABLE_TOTAL] ?? String(PLAYABLE_TOTAL);
+const GAME_NOUN =
+  PLAYABLE_TOTAL % 10 >= 2 &&
+  PLAYABLE_TOTAL % 10 <= 4 &&
+  (PLAYABLE_TOTAL % 100 < 12 || PLAYABLE_TOTAL % 100 > 14)
+    ? "браузерные игры"
+    : "браузерных игр";
 
 interface HeroProps {
   onWatchNow: () => void;
@@ -91,7 +117,7 @@ export function Hero({ onWatchNow, onPlayNow, onGreetMascot }: HeroProps) {
 
           <p className="mx-auto mt-5 max-w-xl text-base font-bold leading-relaxed text-[#3F5682] sm:text-lg lg:mx-0">
             <span className="text-[#0F5BD8]">ЛУГАКОМ ДЕТЯМ</span> — место, где енот Лугаком
-            уже приготовил мультсериал, музыкальный клип и четыре браузерные игры. Выбирай приключение!
+            уже приготовил мультсериал, музыкальный клип и {GAME_WORD} {GAME_NOUN}. Выбирай приключение!
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">

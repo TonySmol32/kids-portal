@@ -232,22 +232,6 @@ export interface UpcomingGame {
 
 export const UPCOMING_GAMES: UpcomingGame[] = [
   {
-    id: "turbo-ping",
-    title: "Турбо-Пинг: гонка по кабелю",
-    category: "Гонки",
-    tagline: "Мчись быстрее света по оптоволокну",
-    description:
-      "Запрыгивай в сине-зелёный световой карт! Объезжай сонные «лаги» и пиксельные кочки внутри прозрачной стеклянной трубы над облаками, наезжай на стрелки-ускорители и ставь рекорды скорости.",
-    mechanic: "3 трассы: «Солнечное утро», «Облачный сервер» и «Неоновый закат».",
-    age: "6+",
-    difficulty: 3,
-    progress: 40,
-    statusLabel: "Рисуем трассы",
-    poster: IMG.gameFiber,
-    accent: "amber",
-    baseVotes: 139,
-  },
-  {
     id: "cyber-friend",
     title: "Мастерская образа Лугакома",
     category: "Творчество",

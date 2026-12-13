@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Турбо-Пинг: гонка по кабелю</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="stage">
+  <div id="menubg"><div class="stars"></div><div class="sun"></div><div class="mount"></div><div class="fade"></div><div class="floor"><i></i></div></div>
+  <canvas id="cv" width="960" height="540"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hbox" id="h-pos"><span class="lb">МЕСТО</span><span class="n" id="h-posn">1</span><span class="of">/4</span></div>
+    <div class="hbox" id="h-lap">КРУГ 1/3</div>
+    <div class="hbox" id="h-time"><span id="h-timev">0:00.00</span><small id="h-best"></small></div>
+    <div class="hbox" id="h-item"><span class="ic" id="h-itemic"></span></div>
+    <div class="hbox" id="h-item-t"></div>
+    <div class="hbox" id="h-speed"><span class="v" id="h-sv">0</span><span class="u">Гбит/с</span><div class="bar"><b id="h-sb"></b></div><div class="pg" id="h-ping">пинг: 30 мс</div></div>
+    <div class="hbox" id="h-prog"><span class="flag">🏁</span></div>
+    <div class="hbox" id="h-banner"></div>
+    <div class="hbox" id="h-toast"></div>
+    <div class="hbox" id="h-help"><b>← →</b> руль &nbsp; <b>Shift</b> занос-ускорение &nbsp; <b>Пробел</b> бонус &nbsp; <b>↓</b> тормоз</div>
+  </div>
+
+  <div id="touch">
+    <div class="tb" id="t-left" data-k="left">◀</div>
+    <div class="tb" id="t-right" data-k="right">▶</div>
+    <div class="tb" id="t-drift" data-k="drift">🌀<small>ЗАНОС</small></div>
+    <div class="tb" id="t-item" data-k="item">🎁<small>БОНУС</small></div>
+  </div>
+
+  <!-- TITLE -->
+  <section class="screen" id="scr-title">
+    <div class="logo neon">Турбо-<br>Пинг</div>
+    <div class="sublogo neon">гонка по кабелю</div>
+    <div class="hero"><img id="img-poster" alt="Турбо-Пинг"></div>
+    <div class="tagline">Мчись быстрее света по оптоволокну!</div>
+    <button class="btn big" id="b-play" style="margin-top:.7em">▶ Поехали!</button>
+    <div class="hint">3 трассы • 4 героя • бонусы и заносы • музыка: <b>M</b></div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section class="screen hide" id="scr-chars">
+    <button class="back" data-back="title">◀ Назад</button>
+    <div class="h2 neon">Выбери героя</div>
+    <div class="cards" id="cards"></div>
+    <div class="desc" id="cdesc"></div>
+    <button class="btn" id="b-chars-next" style="margin-top:.8em">Дальше ➜</button>
+  </section>
+
+  <!-- TRACKS -->
+  <section class="screen hide" id="scr-tracks">
+    <button class="back" data-back="chars">◀ Герой</button>
+    <div class="h2 neon">Выбери трассу</div>
+    <div class="tracks" id="tracks"></div>
+    <div class="desc" id="tdesc"></div>
+    <button class="btn big" id="b-start" style="margin-top:.8em">🏁 Старт!</button>
+  </section>
+
+  <!-- PAUSE -->
+  <div class="overlay hide" id="scr-pause">
+    <div class="panel">
+      <div class="h2 neon" style="font-size:2em">Пауза</div>
+      <button class="btn" id="b-resume">▶ Продолжить</button>
+      <button class="btn alt small" id="b-restart">↻ Заново</button>
+      <button class="btn pink small" id="b-exit">☰ В меню</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="overlay hide" id="scr-result">
+    <div class="panel">
+      <div class="res-big neon" id="r-title">1 место!</div>
+      <div class="res-stars" id="r-stars"></div>
+      <div class="res-msg" id="r-msg"></div>
+      <div class="res-list" id="r-list"></div>
+      <div class="res-msg" id="r-best" style="color:#27e6ff"></div>
+      <div class="res-btns">
+        <button class="btn small" id="r-again">↻ Ещё раз</button>
+        <button class="btn alt small" id="r-tracks">🛣 Трасса</button>
+        <button class="btn pink small" id="r-chars">🦝 Герой</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="corner" id="corner">
+    <button id="b-pause" class="hide" title="Пауза (P)">⏸</button>
+    <button id="b-mute" title="Музыка (M)">🔊</button>
+  </div>
+</div>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

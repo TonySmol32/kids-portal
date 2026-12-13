@@ -1,6 +1,7 @@
 import CRIMP_HTML from "@/assets/game-crimp.html?raw";
 import VIRUS_PUZZLE_HTML from "@/assets/game-virus-puzzle.html?raw";
 import SHIELD_HTML from "@/assets/game-shield.html?raw";
+import TURBO_PING_HTML from "@/assets/game-turbo-ping.html?raw";
 import { IMG } from "./images";
 import type { GameCategory } from "./portalData";
 
@@ -105,6 +106,34 @@ export const PLAYABLE_GAMES: EmbeddedGame[] = [
     hint: "Письма с сердечком лови, а спам и фейки с крючком отбивай щитом. Уровни открываются по мере прохождения!",
     activityId: "game-shield",
     html: SHIELD_HTML,
+  },
+  {
+    id: "turbo-ping",
+    title: "Турбо-Пинг: гонка по кабелю",
+    subtitle: "Гонки • 6+ • 3 трассы • ретровейв-музыка",
+    tagline: "Мчись быстрее света по оптоволокну",
+    description:
+      "3D-гонка в духе Mario Kart в мире Интернета! Выбери героя — енота Лугакома, бельчонка Байта, лисичку Пикси или ёжика Роутера — и мчись по трём трассам: «Солнечное утро», «Облачный сервер» и «Неоновый закат». Лови коробки с бонусами, дрифти в поворотах, прыгай на ускорители и обгоняй соперников под яркий ретровейв!",
+    category: "Гонки",
+    age: "6+",
+    difficulty: 3,
+    facts: "3 трассы • 4 героя • бонусы",
+    poster: IMG.gameFiber,
+    accent: "amber",
+    controls: [
+      { keys: "← → / A D", action: "Руль" },
+      { keys: "Shift / Z", action: "Занос: удерживай в повороте, отпусти — мини-турбо" },
+      { keys: "Пробел / E", action: "Использовать бонус" },
+      { keys: "↓ / S", action: "Тормоз (газ — автоматически)" },
+      { keys: "Коробка «?»", action: "Турбо, антивирус-щит, пинг-сигнал или лаг-клякса" },
+      { keys: "Стрелки на дороге", action: "Ускоритель" },
+      { keys: "P / Esc", action: "Пауза" },
+      { keys: "M", action: "Звук и музыка" },
+      { keys: "Телефон", action: "Кнопки ◀ ▶, 🌀 занос и 🎁 бонус на экране" },
+    ],
+    hint: "Объезжай сонные «лаги» и ошибки 404, собирай коробки «?» и жми на ускорители. В поворотах держи Shift — мини-турбо!",
+    activityId: "game-turbo-ping",
+    html: TURBO_PING_HTML,
   },
 ];
 

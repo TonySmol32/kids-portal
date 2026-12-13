@@ -138,6 +138,7 @@ export const ACTIVITIES: ActivityDef[] = [
   { id: "game-crimp", category: "game", title: "«Мастер обжима: почини сеть»", emoji: "🔌", xp: 35, target: "games", hint: "Запусти новую игру про цветные провода" },
   { id: "game-virus-puzzle", category: "game", title: "«Лугаком против вирусов»", emoji: "🧬", xp: 35, target: "games", hint: "Запусти пиксельную головоломку с вирусами" },
   { id: "game-shield", category: "game", title: "«Щит Лугакома: охота на фейки»", emoji: "🛡️", xp: 35, target: "games", hint: "Запусти игру, где нужно отражать спам и ловить письма друзей" },
+  { id: "game-turbo-ping", category: "game", title: "«Турбо-Пинг: гонка по кабелю»", emoji: "🏎️", xp: 35, target: "games", hint: "Запусти гонку с енотом Лугакомом и друзьями по оптоволокну" },
 
   // Клуб: мини-игры
   { id: "club-quiz", category: "club", title: "Тест «Кибер-герой»", emoji: "🏆", xp: 40, perfectBonus: 20, maxScore: 6, replayXp: 3, maxReplays: 10, target: "club", clubGame: "quiz", hint: "Ответь на 6 вопросов в клубе" },
@@ -286,7 +287,7 @@ export const STARS: StarDef[] = [
   { id: "tv-fan", title: "Фанат мультсериала", desc: "Посмотрел 1-ю серию и ждёшь все остальные", emoji: "📺", color: "bg-emerald-100 text-emerald-700 border-emerald-200", sectionId: "cartoons", check: (s) => isDone(s, "watch-ep1") && countDone(s, ["wait-ep-2", "wait-ep-3", "wait-ep-4", "wait-ep-5"]) === 4 },
   { id: "voter", title: "Голос юного зрителя", desc: "Проголосовал за серию и за игру", emoji: "🗳️", color: "bg-purple-100 text-purple-700 border-purple-200", sectionId: "cartoons", check: (s) => isDone(s, "poll-ep6") && isDone(s, "vote-game") },
   { id: "clip-fan", title: "Подпевай, Лугаком!", desc: "Включил музыкальный клип «Хитрый маленький енот»", emoji: "🎵", color: "bg-amber-100 text-amber-700 border-amber-200", sectionId: "cartoons", check: (s) => isDone(s, "watch-clip") },
-  { id: "new-games", title: "Открыватель новых игр", desc: "Запустил все новые игры портала", emoji: "🎁", color: "bg-rose-100 text-rose-700 border-rose-200", sectionId: "games", check: (s) => isDone(s, "game-crimp") && isDone(s, "game-virus-puzzle") && isDone(s, "game-shield") },
+  { id: "new-games", title: "Открыватель новых игр", desc: "Запустил все новые игры портала", emoji: "🎁", color: "bg-rose-100 text-rose-700 border-rose-200", sectionId: "games", check: (s) => isDone(s, "game-crimp") && isDone(s, "game-virus-puzzle") && isDone(s, "game-shield") && isDone(s, "game-turbo-ping") },
 ];
 
 export const STAR_MAP: Record<string, StarDef> = Object.fromEntries(STARS.map((s) => [s.id, s]));

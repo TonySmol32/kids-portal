@@ -115,12 +115,12 @@ export function GamesSection({ onOpenGame, onJumpToClubTab, onActivity }: GamesS
               Игры с енотом Лугакомом
             </h2>
             <p className="mt-2 max-w-2xl text-base font-bold text-[#3D5750] sm:text-lg">
-              Выбирай игру и запускай прямо в браузере — три новые игры уже ждут тебя. Ничего скачивать не нужно!
+              Выбирай игру и запускай прямо в браузере — четыре новые игры уже ждут тебя. Ничего скачивать не нужно!
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-emerald-200 bg-white px-4 py-1.5 text-sm font-extrabold text-emerald-800">
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#00C853]" />
-            {playableCount} игры доступны
+            {playableCount} {playableCount % 10 === 1 && playableCount !== 11 ? "игра доступна" : playableCount % 10 >= 2 && playableCount % 10 <= 4 && (playableCount < 12 || playableCount > 14) ? "игры доступны" : "игр доступно"}
           </span>
         </div>
 

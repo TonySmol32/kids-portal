@@ -232,22 +232,6 @@ export interface UpcomingGame {
 
 export const UPCOMING_GAMES: UpcomingGame[] = [
   {
-    id: "shield-arcade",
-    title: "Щит Лугакома: охота на фейки",
-    category: "Аркада",
-    tagline: "Отражай спам и лови письма друзей",
-    description:
-      "На монитор летят озорные фиолетовые пузыри с хитрыми надписями и добрые зелёные открытки от друзей. Поворачивай энергощит Лугакома, отбивай обманки и собирай золотые звёзды-комбо!",
-    mechanic: "Динамичная игра на скорость реакции и зоркость с бонусами замедления.",
-    age: "7+",
-    difficulty: 2,
-    progress: 52,
-    statusLabel: "Прототип",
-    poster: IMG.gameCyber,
-    accent: "green",
-    baseVotes: 87,
-  },
-  {
     id: "turbo-ping",
     title: "Турбо-Пинг: гонка по кабелю",
     category: "Гонки",

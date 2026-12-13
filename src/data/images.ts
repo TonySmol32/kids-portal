@@ -16,6 +16,7 @@ import gameCyber from "@/assets/game-cyber-quiz.jpg";
 import gameFiber from "@/assets/game-fiber-race.jpg";
 import gameAvatar from "@/assets/game-avatar-maker.svg";
 import gameVirus from "@/assets/game-virus-puzzle.jpg";
+import gameShield from "@/assets/game-shield.jpg";
 import clipHitry from "@/assets/clip-hitry-poster.jpg";
 
 export const IMG = {
@@ -32,5 +33,6 @@ export const IMG = {
   gameFiber,
   gameAvatar,
   gameVirus,
+  gameShield,
   clipHitry,
 };

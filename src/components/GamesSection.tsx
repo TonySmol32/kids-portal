@@ -96,7 +96,7 @@ export function GamesSection({ onOpenGame, onJumpToClubTab, onActivity }: GamesS
     onActivity(game.activityId);
   };
 
-  /** Всего игр, которые запускаются прямо сейчас: главная + две новые. */
+  /** Всего игр, которые запускаются прямо сейчас: главная + новые. */
   const playableCount = PLAYABLE_GAMES.length + 1;
 
   return (
@@ -115,7 +115,7 @@ export function GamesSection({ onOpenGame, onJumpToClubTab, onActivity }: GamesS
               Игры с енотом Лугакомом
             </h2>
             <p className="mt-2 max-w-2xl text-base font-bold text-[#3D5750] sm:text-lg">
-              Выбирай игру и запускай прямо в браузере — две новые уже ждут тебя. Ничего скачивать не нужно!
+              Выбирай игру и запускай прямо в браузере — три новые игры уже ждут тебя. Ничего скачивать не нужно!
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-emerald-200 bg-white px-4 py-1.5 text-sm font-extrabold text-emerald-800">

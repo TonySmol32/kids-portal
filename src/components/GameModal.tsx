@@ -6,12 +6,14 @@ import GAME_HTML from "@/assets/lugacom-game.html?raw";
 import {
   Gamepad2,
   Keyboard,
+  Loader2,
   Maximize2,
   Minimize2,
   RotateCcw,
   X,
 } from "lucide-react";
 import { MAIN_GAME } from "../data/portalData";
+import type { EmbeddedGame } from "../data/playableGames";
 import { playPop } from "../utils/sounds";
 
 interface GameModalProps {
@@ -19,12 +21,47 @@ interface GameModalProps {
   onClose: () => void;
   /** Called when the player completes a level inside the game (1..6). */
   onLevelComplete: (level: number) => void;
+  /**
+   * Одна из новых игр портала. Если не передана — открывается
+   * главная игра «Лугаком — спаси Интернет от вирусов».
+   */
+  game?: EmbeddedGame;
 }
 
-export function GameModal({ open, onClose, onLevelComplete }: GameModalProps) {
+export function GameModal({ open, onClose, onLevelComplete, game }: GameModalProps) {
+  // Новая игра подставляет свои данные, главная игра — свои.
+  const view = game
+    ? {
+        title: game.title,
+        subtitle: game.subtitle,
+        html: game.html,
+        controls: game.controls,
+        hint: game.hint,
+        frameTitle: game.title,
+      }
+    : {
+        title: MAIN_GAME.title,
+        subtitle: `${MAIN_GAME.genre} • ${MAIN_GAME.age} • 4 уровня`,
+        html: GAME_HTML,
+        controls: MAIN_GAME.controls,
+        hint: "Совет: для звука в игре нажми M. Чтобы выйти — «Закрыть».",
+        frameTitle: MAIN_GAME.title,
+      };
+
   const [runKey, setRunKey] = useState(1);
   const [showControls, setShowControls] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  // Пока игра внутри iframe не загрузилась — показываем лёгкий экран ожидания.
+  const [frameLoaded, setFrameLoaded] = useState(false);
+  const gameKey = game?.id ?? "main";
+
+  useEffect(() => {
+    if (!open) return;
+    setFrameLoaded(false);
+    // Страховка: если событие load по какой-то причине не пришло — не держим заставку.
+    const t = window.setTimeout(() => setFrameLoaded(true), 4000);
+    return () => window.clearTimeout(t);
+  }, [open, runKey, gameKey]);
   const frameWrapRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
@@ -120,7 +157,7 @@ export function GameModal({ open, onClose, onLevelComplete }: GameModalProps) {
       aria-labelledby="game-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#060816]/84 p-2 backdrop-blur-sm sm:p-4"
     >
-      <div className="animate-bubble-pop flex max-h-[96vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] border-4 border-[#28346A] bg-[#0B0D26] shadow-2xl">
+      <div className="animate-bubble-pop flex max-h-[96dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] border-4 border-[#28346A] bg-[#0B0D26] shadow-2xl">
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3 py-2.5 sm:px-5 sm:py-3">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -132,10 +169,10 @@ export function GameModal({ open, onClose, onLevelComplete }: GameModalProps) {
                 id="game-modal-title"
                 className="font-display truncate text-sm font-black text-white sm:text-lg"
               >
-                {MAIN_GAME.title}
+                {view.title}
               </h3>
               <p className="hidden text-[11px] font-bold text-emerald-300 sm:block">
-                {MAIN_GAME.genre} • {MAIN_GAME.age} • 4 уровня
+                {view.subtitle}
               </p>
             </div>
           </div>
@@ -189,50 +226,68 @@ export function GameModal({ open, onClose, onLevelComplete }: GameModalProps) {
           </div>
         </div>
 
-        {/* Game frame */}
+        {/* Game frame: только игра, без плашек поверх неё */}
         <div
           ref={frameWrapRef}
-          className="relative min-h-0 flex-1 bg-[#0A0920]"
-          style={{ aspectRatio: isFullscreen ? undefined : "16 / 9" }}
+          className="relative min-h-0 w-full shrink bg-[#0A0920]"
+          style={{
+            aspectRatio: isFullscreen ? undefined : "16 / 9",
+            height: isFullscreen ? "100%" : undefined,
+          }}
         >
           <iframe
-            key={runKey}
+            key={`${gameKey}-${runKey}`}
             ref={iframeRef}
             // Игра встроена прямо в сборку: сервер и папка public не нужны.
-            srcDoc={GAME_HTML}
-            title="Лугаком — спаси Интернет от вирусов"
+            srcDoc={view.html}
+            title={view.frameTitle}
             allow="fullscreen; autoplay; gamepad"
-            onLoad={focusGame}
+            onLoad={() => {
+              setFrameLoaded(true);
+              focusGame();
+            }}
             className="absolute inset-0 h-full w-full border-0"
           />
 
-          {showControls && !isFullscreen && (
-            <div className="pointer-events-none absolute bottom-3 left-3 z-20 hidden max-w-[260px] rounded-2xl border border-white/15 bg-[#0C1233]/88 p-3 text-white shadow-xl backdrop-blur-md sm:block">
-              <p className="font-display text-[10px] font-black uppercase tracking-wider text-amber-300">
+          {/* Мгновенная заставка, пока iframe разбирает игру */}
+          <div
+            aria-hidden={frameLoaded}
+            className={`pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0A0920] transition-opacity duration-300 ${
+              frameLoaded ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            <Loader2 className="h-9 w-9 animate-spin text-emerald-300" strokeWidth={2.6} />
+            <p className="font-display text-sm font-black text-white">Загружаем игру…</p>
+          </div>
+        </div>
+
+        {/* Управление — отдельная плашка ПОД игрой */}
+        {showControls && (
+          <div className="max-h-[28vh] shrink-0 overflow-y-auto border-t border-white/10 bg-[#101739] px-4 py-3 text-white sm:px-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-display text-[11px] font-black uppercase tracking-wider text-amber-300">
                 Управление
               </p>
-              <ul className="mt-2 space-y-1.5 text-[11px] font-bold">
-                {MAIN_GAME.controls.map((c) => (
-                  <li key={c.keys} className="flex items-center justify-between gap-3">
-                    <kbd className="rounded-md bg-white/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
-                      {c.keys}
-                    </kbd>
-                    <span className="text-white/85">{c.action}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-[10px] font-semibold text-sky-200/75">
+              <p className="text-[11px] font-semibold text-sky-200/75">
                 Кликни по игре, если клавиши не отвечают.
               </p>
             </div>
-          )}
-        </div>
+            <ul className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1.5 text-xs font-bold sm:grid-cols-2 lg:grid-cols-3">
+              {view.controls.map((c) => (
+                <li key={c.keys} className="flex items-center gap-2.5">
+                  <kbd className="shrink-0 rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] text-emerald-300">
+                    {c.keys}
+                  </kbd>
+                  <span className="min-w-0 text-white/85">{c.action}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* Footer note */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#12183A] px-4 py-2 text-[11px] font-semibold text-sky-200/75 sm:px-5">
-          <span>
-            Совет: для звука в игре нажми <span className="font-mono text-emerald-300">M</span>. Чтобы выйти — «Закрыть».
-          </span>
+        <div className="shrink-0 border-t border-white/10 bg-[#12183A] px-4 py-2 text-[11px] font-semibold text-sky-200/75 sm:px-5">
+          {view.hint}
         </div>
       </div>
     </div>

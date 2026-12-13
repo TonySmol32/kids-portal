@@ -14,7 +14,13 @@ import {
   Vote,
   X,
 } from "lucide-react";
-import { EPISODE_6_IDEAS, EPISODES, type Episode } from "../data/portalData";
+import {
+  CLIP_EMBED_URL,
+  EPISODE_6_IDEAS,
+  EPISODES,
+  MUSIC_CLIP,
+  type Episode,
+} from "../data/portalData";
 import { playPop, playSuccess } from "../utils/sounds";
 
 interface CartoonSectionProps {
@@ -44,6 +50,12 @@ export function CartoonSection({
   onToggleLike,
 }: CartoonSectionProps) {
   const [selectedUpcoming, setSelectedUpcoming] = useState<Episode | null>(null);
+  // Плеер клипа создаётся только по нажатию — страница не тормозит и музыка не играет сама.
+  const [clipPlaying, setClipPlaying] = useState(false);
+  const startClip = () => {
+    setClipPlaying(true);
+    onActivity("watch-clip");
+  };
 
   const [waitingIds, setWaitingIds] = useState<string[]>([]);
   const [votedIdeaId, setVotedIdeaId] = useState<string | null>(null);
@@ -106,18 +118,18 @@ export function CartoonSection({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="font-display inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0F5BD8]">
-              🎬 Мультсериал
+              🎬 Видео: мультсериал и клипы
             </span>
             <h2 className="font-display mt-3 text-3xl font-black tracking-tight text-[#0E1B3D] sm:text-4xl">
               Приключения Лугакома
             </h2>
             <p className="mt-2 max-w-2xl text-base font-bold text-[#4B5F8B] sm:text-lg">
-              Выбирай серию и смотри онлайн. Первая серия уже доступна — нажми на неё, чтобы открыть!
+              Выбирай серию и смотри онлайн, а ниже включай новый музыкальный клип «Хитрый маленький енот».
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-full border-2 border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-extrabold text-emerald-800">
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#00C853]" />
-            1 серия в эфире
+            1 серия и 1 клип в эфире
           </span>
         </div>
 
@@ -382,6 +394,112 @@ export function CartoonSection({
               )}
             </p>
           </article>
+        </div>
+
+        {/* Музыкальный клип — новый блок в разделе видео */}
+        <div className="mt-10 overflow-hidden rounded-[2rem] border-2 border-[#FFD98A] bg-gradient-to-br from-[#FFF8EC] via-white to-[#EEF5FF]">
+          <div className="flex flex-col gap-4 border-b-2 border-dashed border-[#FFE3B0] bg-[#FFFDF7] px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-7">
+            <div>
+              <span className="font-display inline-flex items-center gap-1.5 rounded-full bg-[#FFF1D6] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#B26A00]">
+                {MUSIC_CLIP.kicker}
+              </span>
+              <h3 className="font-display mt-3 text-2xl font-black tracking-tight text-[#0E1B3D] sm:text-3xl">
+                {MUSIC_CLIP.title}
+              </h3>
+              <p className="mt-2 max-w-2xl text-sm font-semibold leading-relaxed text-[#4B5F8B] sm:text-base">
+                {MUSIC_CLIP.description}
+              </p>
+            </div>
+            <span className="font-display inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#FF5D8F] px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-white shadow-[0_4px_0_#D93A6E]">
+              <Sparkles className="h-3.5 w-3.5" />
+              {MUSIC_CLIP.badge}
+            </span>
+          </div>
+
+          <div className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_290px]">
+            {/* Плеер VK — iframe из вставленного кода, создаётся по клику (autoplay=1 стартует сразу) */}
+            <div className="relative aspect-[853/480] w-full overflow-hidden rounded-2xl border-4 border-[#0E1B3D] bg-black shadow-[0_18px_36px_-18px_rgba(14,27,61,0.55)]">
+              {clipPlaying ? (
+                <iframe
+                  src={CLIP_EMBED_URL}
+                  width="853"
+                  height="480"
+                  style={{ backgroundColor: "#000" }}
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;"
+                  allowFullScreen
+                  frameBorder="0"
+                  title={`${MUSIC_CLIP.title} — музыкальный клип`}
+                  className="absolute inset-0 h-full w-full border-0"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSuccess();
+                    startClip();
+                  }}
+                  aria-label={`Смотреть клип «${MUSIC_CLIP.title}»`}
+                  className="group absolute inset-0 cursor-pointer focus:outline-none"
+                >
+                  <img
+                    src={MUSIC_CLIP.poster}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute inset-0 bg-[#0E1B3D]/25 transition-colors group-hover:bg-[#0E1B3D]/10" />
+                  <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#FFB800] shadow-[0_6px_0_#B97A00] transition-transform group-hover:scale-110">
+                    <Play className="ml-1 h-9 w-9 fill-[#2D1C00] text-[#2D1C00]" />
+                  </span>
+                </button>
+              )}
+            </div>
+
+            <aside className="flex flex-col gap-3">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-white shadow-[0_10px_24px_-14px_rgba(14,27,61,0.6)]">
+                <img
+                  src={MUSIC_CLIP.poster}
+                  alt={MUSIC_CLIP.title}
+                  className="aspect-[3/2] w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1B3D]/75 via-[#0E1B3D]/5 to-transparent" />
+                <span className="font-display absolute bottom-2.5 left-3 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-black text-[#0E1B3D]">
+                  🎵 Клип
+                </span>
+              </div>
+
+              <dl className="rounded-2xl bg-white/90 p-4 ring-2 ring-[#FFE9C7]">
+                {MUSIC_CLIP.facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="flex items-baseline justify-between gap-3 border-b border-dashed border-[#F1E4CC] py-1.5 last:border-0 last:pb-0 first:pt-0"
+                  >
+                    <dt className="text-xs font-extrabold uppercase tracking-wide text-[#9A7A3B]">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-right text-sm font-extrabold text-[#0E1B3D]">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <button
+                type="button"
+                onClick={() => {
+                  playSuccess();
+                  startClip();
+                }}
+                className="toy-btn toy-amber font-display inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-[#2D1C00]"
+              >
+                <Play className="h-4 w-4 fill-[#2D1C00]" />
+                Смотреть клип
+              </button>
+              <p className="text-center text-xs font-bold text-[#7B6A93]">
+                За просмотр начисляется опыт и звезда «Подпевай, Лугаком!»
+              </p>
+            </aside>
+          </div>
         </div>
       </div>
 

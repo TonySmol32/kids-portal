@@ -15,8 +15,6 @@ import gameCable from "@/assets/game-cable-puzzle.jpg";
 import gameCyber from "@/assets/game-cyber-quiz.jpg";
 import gameFiber from "@/assets/game-fiber-race.jpg";
 import gameAvatar from "@/assets/game-avatar-maker.svg";
-import gameVirus from "@/assets/game-virus-puzzle.jpg";
-import clipHitry from "@/assets/clip-hitry-poster.jpg";
 
 export const IMG = {
   mascotHero,
@@ -31,6 +29,4 @@ export const IMG = {
   gameCyber,
   gameFiber,
   gameAvatar,
-  gameVirus,
-  clipHitry,
 };

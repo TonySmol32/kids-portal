@@ -34,7 +34,7 @@ export function Footer({ onOpenParents }: FooterProps) {
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-sm font-extrabold text-white/90">
             <a href="#cartoons" className="hover:text-[#5EF09E]">
-              Видео
+              Мультсериал
             </a>
             <a href="#games" className="hover:text-[#5EF09E]">
               Игры

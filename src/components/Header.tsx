@@ -16,7 +16,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { href: "#cartoons", label: "Видео", icon: Film, activeClass: "hover:bg-blue-50 hover:text-[#0F5BD8]" },
+  { href: "#cartoons", label: "Мультсериал", icon: Film, activeClass: "hover:bg-blue-50 hover:text-[#0F5BD8]" },
   { href: "#games", label: "Игры", icon: Gamepad2, activeClass: "hover:bg-emerald-50 hover:text-[#009944]" },
   { href: "#club", label: "Клуб", icon: Sparkles, activeClass: "hover:bg-amber-50 hover:text-amber-700" },
   { href: "#progress", label: "Рейтинг", icon: Trophy, activeClass: "hover:bg-rose-50 hover:text-rose-600" },

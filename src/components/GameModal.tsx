@@ -12,7 +12,6 @@ import {
   X,
 } from "lucide-react";
 import { MAIN_GAME } from "../data/portalData";
-import type { EmbeddedGame } from "../data/playableGames";
 import { playPop } from "../utils/sounds";
 
 interface GameModalProps {
@@ -20,33 +19,9 @@ interface GameModalProps {
   onClose: () => void;
   /** Called when the player completes a level inside the game (1..6). */
   onLevelComplete: (level: number) => void;
-  /**
-   * Одна из новых игр портала. Если не передана — открывается
-   * главная игра «Лугаком — спаси Интернет от вирусов».
-   */
-  game?: EmbeddedGame;
 }
 
-export function GameModal({ open, onClose, onLevelComplete, game }: GameModalProps) {
-  // Новая игра подставляет свои данные, главная игра — свои.
-  const view = game
-    ? {
-        title: game.title,
-        subtitle: game.subtitle,
-        html: game.html,
-        controls: game.controls,
-        hint: game.hint,
-        frameTitle: game.title,
-      }
-    : {
-        title: MAIN_GAME.title,
-        subtitle: `${MAIN_GAME.genre} • ${MAIN_GAME.age} • 4 уровня`,
-        html: GAME_HTML,
-        controls: MAIN_GAME.controls,
-        hint: "Совет: для звука в игре нажми M. Чтобы выйти — «Закрыть».",
-        frameTitle: MAIN_GAME.title,
-      };
-
+export function GameModal({ open, onClose, onLevelComplete }: GameModalProps) {
   const [runKey, setRunKey] = useState(1);
   const [showControls, setShowControls] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -157,10 +132,10 @@ export function GameModal({ open, onClose, onLevelComplete, game }: GameModalPro
                 id="game-modal-title"
                 className="font-display truncate text-sm font-black text-white sm:text-lg"
               >
-                {view.title}
+                {MAIN_GAME.title}
               </h3>
               <p className="hidden text-[11px] font-bold text-emerald-300 sm:block">
-                {view.subtitle}
+                {MAIN_GAME.genre} • {MAIN_GAME.age} • 4 уровня
               </p>
             </div>
           </div>
@@ -224,8 +199,8 @@ export function GameModal({ open, onClose, onLevelComplete, game }: GameModalPro
             key={runKey}
             ref={iframeRef}
             // Игра встроена прямо в сборку: сервер и папка public не нужны.
-            srcDoc={view.html}
-            title={view.frameTitle}
+            srcDoc={GAME_HTML}
+            title="Лугаком — спаси Интернет от вирусов"
             allow="fullscreen; autoplay; gamepad"
             onLoad={focusGame}
             className="absolute inset-0 h-full w-full border-0"
@@ -237,7 +212,7 @@ export function GameModal({ open, onClose, onLevelComplete, game }: GameModalPro
                 Управление
               </p>
               <ul className="mt-2 space-y-1.5 text-[11px] font-bold">
-                {view.controls.map((c) => (
+                {MAIN_GAME.controls.map((c) => (
                   <li key={c.keys} className="flex items-center justify-between gap-3">
                     <kbd className="rounded-md bg-white/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
                       {c.keys}
@@ -256,7 +231,7 @@ export function GameModal({ open, onClose, onLevelComplete, game }: GameModalPro
         {/* Footer note */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#12183A] px-4 py-2 text-[11px] font-semibold text-sky-200/75 sm:px-5">
           <span>
-            {view.hint}
+            Совет: для звука в игре нажми <span className="font-mono text-emerald-300">M</span>. Чтобы выйти — «Закрыть».
           </span>
         </div>
       </div>

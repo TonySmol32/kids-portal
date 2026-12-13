@@ -12,6 +12,35 @@ export const VIDEO_EMBED_URL =
 /** Скрипт управления плеером (play/pause). */
 export const VK_API_SCRIPT = "https://vk.ru/js/api/videoplayer.js";
 
+/** Музыкальный клип «Хитрый маленький енот» — плеер VK в разделе видео. */
+export const CLIP_EMBED_URL =
+  "https://vk.ru/video_ext.php?oid=-137517650&id=456239059&autoplay=1";
+
+export interface MusicClip {
+  id: string;
+  kicker: string;
+  title: string;
+  description: string;
+  poster: string;
+  badge: string;
+  facts: { label: string; value: string }[];
+}
+
+export const MUSIC_CLIP: MusicClip = {
+  id: "clip-hitry-enot",
+  kicker: "🎵 Музыкальный клип",
+  title: "Хитрый маленький енот",
+  description:
+    "Новая песенка на портале! Запоминающийся мотив и хитрый маленький енот, который учится хитрить только во благо — подпевай вместе с Лугакомом и смотри клип прямо здесь, не уходя с портала.",
+  poster: IMG.clipHitry,
+  badge: "Новое видео",
+  facts: [
+    { label: "Формат", value: "Музыкальный клип" },
+    { label: "Герой", value: "Енот Лугаком" },
+    { label: "Смотреть", value: "Онлайн на портале" },
+  ],
+};
+
 export interface Episode {
   id: string;
   number: number;
@@ -202,22 +231,6 @@ export interface UpcomingGame {
 }
 
 export const UPCOMING_GAMES: UpcomingGame[] = [
-  {
-    id: "cable-master",
-    title: "Мастер обжима: почини сеть",
-    category: "Головоломка",
-    tagline: "Соедини провода и зажги свет в домиках",
-    description:
-      "Возьми в лапы кримпер Лугакома! Раскладывай цветные провода RJ-45 по схеме, вращай узлы и подключай сказочные домики к главной башне-роутеру без единого перепутанного кабеля.",
-    mechanic: "Более 30 спокойных уровней на логику и внимательность без таймера стресса.",
-    age: "6+",
-    difficulty: 2,
-    progress: 68,
-    statusLabel: "В разработке",
-    poster: IMG.gameCable,
-    accent: "blue",
-    baseVotes: 112,
-  },
   {
     id: "shield-arcade",
     title: "Щит Лугакома: охота на фейки",

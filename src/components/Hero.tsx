@@ -91,7 +91,7 @@ export function Hero({ onWatchNow, onPlayNow, onGreetMascot }: HeroProps) {
 
           <p className="mx-auto mt-5 max-w-xl text-base font-bold leading-relaxed text-[#3F5682] sm:text-lg lg:mx-0">
             <span className="text-[#0F5BD8]">ЛУГАКОМ ДЕТЯМ</span> — место, где енот Лугаком
-            уже приготовил мультсериал, браузерную игру и весёлые задания. Выбирай приключение!
+            уже приготовил мультсериал, музыкальный клип и три браузерные игры. Выбирай приключение!
           </p>
 
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
@@ -126,13 +126,13 @@ export function Hero({ onWatchNow, onPlayNow, onGreetMascot }: HeroProps) {
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EAF2FF] text-[#0F5BD8]">
                 <Clapperboard className="h-3.5 w-3.5" />
               </span>
-              1 серия уже вышла
+              Серия и клип уже вышли
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold text-[#1F3768] shadow-sm ring-1 ring-[#D4F0DF]">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E8FAEF] text-[#00A64B]">
                 <Gamepad2 className="h-3.5 w-3.5" />
               </span>
-              Игра прямо в браузере
+              3 игры прямо в браузере
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold text-[#1F3768] shadow-sm ring-1 ring-amber-200">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-50 text-amber-600">
